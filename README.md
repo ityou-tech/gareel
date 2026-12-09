@@ -15,7 +15,7 @@ npm test
 
 - [`SECURITY-LIMITS.md`](SECURITY-LIMITS.md): what the design does not protect against. Read it before you think of using this
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to send a change, and the sign off every commit needs
-- [`docs/bus-records.md`](docs/bus-records.md): what the bus keeps, and which key answers which question
+- [`docs/bus.md`](docs/bus.md): what the bus keeps, the questions it asks, and why it is built this way
 
 ## How it is split
 

@@ -1,5 +1,5 @@
 // Writing and reading the records of the bus. Every write is checked against its schema
-// and stamped with the actor. Every read is one of the questions in docs/bus-records.md.
+// and stamped with the actor. Every read is one of the questions in docs/bus.md.
 
 import { idAt, newId } from './id.js';
 import { key } from './keys.js';

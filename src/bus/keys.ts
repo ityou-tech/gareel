@@ -1,4 +1,4 @@
-// The keys of the one table. docs/bus-records.md says which question each key answers.
+// The keys of the one table. docs/bus.md says which question each key answers.
 
 import type { BusRecord, RecordType } from './records.js';
 

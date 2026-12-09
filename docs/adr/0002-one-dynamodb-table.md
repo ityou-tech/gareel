@@ -25,7 +25,7 @@ flowchart TD
   G2 --> Q2[What is on the developer's plate?]
 ```
 
-So each question the bus asks must have a key that answers it. [`bus-records.md`](../bus-records.md) lists every question with its key.
+So each question the bus asks must have a key that answers it. [`bus.md`](../bus.md) lists every question.
 
 ## Why DynamoDB
 
