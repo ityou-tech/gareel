@@ -14,6 +14,16 @@ await records.create('task', { productId: 'birds', ownerId: 'you', title: 'Bump 
 
 The rest of this page is three sketches, then the tables to look things up in.
 
+## Why it is built this way
+
+Three short decision records, each with its reasons and what was not chosen:
+
+1. [A bus between the agents](adr/0001-a-bus-between-the-agents.md): why agents never talk to each other directly
+2. [One DynamoDB table, with two indexes](adr/0002-one-dynamodb-table.md): why DynamoDB, and what a key and an index are
+3. [Every write is checked, stamped and versioned](adr/0003-every-write-is-checked.md): why a schema, an actor and a version on every record
+
+In one line: the **bus** is the one place all work passes, so the owner can see it and limit it. Its **records** are what it remembers.
+
 ## 1. What the bus keeps
 
 Seven records. Everything hangs under a product.
@@ -75,6 +85,8 @@ Four rules hold it:
 ## 3. Where a record sits in the table
 
 One table, and two indexes for the questions the main key cannot answer.
+
+A table finds a record by its key only, like a phone book finds people by last name. An index is a second copy of the book, sorted another way, which the database keeps up to date by itself. So one write of a task makes it findable in three ways:
 
 ```mermaid
 ---

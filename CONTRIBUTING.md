@@ -31,3 +31,4 @@ A doc is written so a reader can act on it at once.
 3. Draw each idea as a sketch: a Mermaid diagram with `look: handDrawn`, and one or two sentences under it
 4. Keep a list or a table to about five rows. Group what is longer
 5. Put tables to look things up in at the bottom, under a heading that starts with "Look up"
+6. A choice that is costly to change gets a short decision record in `docs/adr/`: what was decided, why, what it costs, and what was not chosen
