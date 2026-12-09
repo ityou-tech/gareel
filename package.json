@@ -1,0 +1,21 @@
+{
+  "name": "gareel",
+  "version": "0.1.0",
+  "description": "A harness for a team of Claude agents on AWS",
+  "license": "Apache-2.0",
+  "repository": "github:ityou-tech/gareel",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": {
+    "./bus": { "types": "./dist/bus/index.d.ts", "default": "./dist/bus/index.js" }
+  },
+  "files": ["dist", "LICENSE", "NOTICE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": { "zod": "^4.0.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0", "vitest": "^3.0.0" }
+}

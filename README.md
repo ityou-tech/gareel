@@ -4,12 +4,18 @@ A harness for a team of Claude agents on AWS: an office where agents in fixed ro
 
 Gareel is a showcase of what one person built, not a product for sale. It is made in the open from the first commit.
 
-**Status:** nothing to run yet. This repo starts with its licence, its limits and how to contribute. The code follows.
+**Status:** the first part is here: the records of the bus, with a store in memory to test against. Nothing runs on AWS yet.
+
+```
+npm install
+npm test
+```
 
 ## Read first
 
 - [`SECURITY-LIMITS.md`](SECURITY-LIMITS.md): what the design does not protect against. Read it before you think of using this
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): how to send a change, and the sign off every commit needs
+- [`docs/bus-records.md`](docs/bus-records.md): what the bus keeps, and which key answers which question
 
 ## How it is split
 
