@@ -131,7 +131,7 @@ describe('the records', () => {
 });
 
 describe('an approval', () => {
-  it('carries the fingerprint of its exact action, whatever the order of the keys', async () => {
+  it('carries the hash of its exact action, whatever the order of the keys', async () => {
     const made = await approval({ version: '1.0', region: 'eu' });
     expect(made.inputHash).toBe(hashInput('deploy', { region: 'eu', version: '1.0' }));
     expect(made.inputHash).not.toBe(hashInput('deploy', { region: 'eu', version: '2.0' }));

@@ -196,7 +196,7 @@ function canonical(value: unknown): string {
   return JSON.stringify(value);
 }
 
-/** The fingerprint of one exact action: the tool and its input. */
+/** The hash of one exact action: the SHA-256 of the tool and its input. */
 export function hashInput(tool: string, input: unknown): string {
   return createHash('sha256').update(canonical({ tool, input })).digest('hex');
 }

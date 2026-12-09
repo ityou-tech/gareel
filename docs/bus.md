@@ -72,7 +72,7 @@ Each question is one function of `BusRecords`. The keys are built in [`src/bus/k
 | Which tasks of this product have this status? | `tasksByStatus` | Index 1, by product and status. |
 | Which tasks belong to this role? | `tasksOfRole` | Index 2, by product and role. |
 | Which approvals are waiting for the owner, in all products? | `pendingApprovals` | Index 1, by owner and status. |
-| Is there an unused yes for this exact action? | `unusedApproval` | Index 2, by product and fingerprint. |
+| Is there an unused yes for this exact action? | `unusedApproval` | Index 2, by product and the hash of the action. |
 | Which events belong to this task? | `eventsOfTask` | Index 1, by task. |
 | Which events happened between two moments? | `eventsBetween` | Main key, between two ids. |
 | What was the last thing this agent did? | `lastEventOf` | Index 2, by product and agent. |
