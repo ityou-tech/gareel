@@ -44,11 +44,12 @@ Write a doc so that a reader can understand it the first time, act on it straigh
 
 **Use this structure**
 
-1. Start with what the reader can do: a command, a path or a code example. Give the background after that.
-2. Number the steps when there is more than one.
-3. Draw each idea as a sketch. Use a Mermaid diagram with `look: handDrawn`, and explain it in one or two sentences.
-4. Keep a list or a table to about five rows. Split a longer one into groups.
-5. Put reference tables at the bottom, under a heading that starts with "Look up".
+1. Start with one or two sentences that say what the thing is and who the page is for. Then show what the reader can do: a command, a path or a code example.
+2. Explain every code example. Keep its lines short, and say in numbered steps what each part does.
+3. Number the steps when there is more than one.
+4. Draw each idea as a sketch. Use a Mermaid diagram with `look: handDrawn`, and explain it in one or two sentences.
+5. Keep a list or a table to about five rows. Split a longer one into groups.
+6. Put reference tables at the bottom, under a heading that starts with "Look up".
 
 **Keep it true over time**
 

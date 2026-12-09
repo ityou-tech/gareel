@@ -1,16 +1,41 @@
 # The bus
 
-**To try it:** run `npm install` and then `npm test`.
+The bus is the part of Gareel that all work passes through. Agents send their messages, tasks and approval requests to the bus, and the bus stores each one as a record.
 
-**To use it:** create a `BusRecords` object with a store. Then call `create`, `change`, or one of the read functions in the table below.
+This page is for people who work on the code of the bus. If you only want to check that the code works, run `npm install` and then `npm test`.
+
+## Example: store a task
+
+This example stores one task. You can use it as a starting point when you write code that uses the bus.
 
 ```ts
 import { BusRecords, MemoryStore } from 'gareel/bus';
 
-const records = new BusRecords(new MemoryStore());
+const store = new MemoryStore();
+const records = new BusRecords(store);
 const owner = { kind: 'owner', id: 'you' } as const;
-await records.create('task', { productId: 'birds', ownerId: 'you', title: 'Bump one package', goal: 'Stay current', status: 'todo' }, owner);
+
+await records.create(
+  'task',
+  {
+    productId: 'birds',
+    ownerId: 'you',
+    title: 'Update one package',
+    goal: 'Keep the packages up to date',
+    status: 'todo',
+  },
+  owner,
+);
 ```
+
+The example does four things.
+
+1. It creates a `MemoryStore`. This store keeps records in the memory of your computer, so you do not need a database to try the code.
+2. It creates a `BusRecords` object. You use this object to store, change and read records.
+3. It describes who makes the change. Here that is the owner. The bus stores this name with the record.
+4. It calls `create` to store a new task for the product `birds`. A task must have a title, a goal and a status.
+
+To change a record you call `change`. To read records you call one of the functions in the first "Look up" table on this page.
 
 **To understand why it works this way:** read these three short decision records.
 
