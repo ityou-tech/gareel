@@ -1,6 +1,6 @@
 # 1. A bus between the agents
 
-**Decided:** agents never talk to each other. Every message, task and request for approval goes through one place we own: the bus.
+**Decided:** agents never talk to each other directly. Every message, task and approval request goes through one service that we own. We call it the bus.
 
 Status: accepted, December 2026.
 
@@ -18,23 +18,23 @@ flowchart LR
   O([Owner]) <-->|sees, approves, stops| B
 ```
 
-## Why
+## Why we chose this
 
-1. **The owner can see everything.** What passes the bus is stored. So the office can show who does what, and nothing happens in a side channel
-2. **Limits live in code.** A turn budget, a spending cap or an approval is checked by the bus. A limit that asks an agent to behave is no limit
-3. **The bus knows who calls.** Each agent has a signed token. The bus reads the agent from the token, never from what the agent says
-4. **Agents stay simple.** An agent needs one tool, the bus. It does not need to know who else exists or how to reach them
-5. **The runtime does not connect agents.** Sessions of a managed agent runtime cannot reach each other. Something has to sit between them
+1. **The owner can see everything.** The bus stores every message that passes through it. The office can show who is doing what, and no work happens out of sight.
+2. **The limits are code, not instructions.** The bus checks every turn budget, spending cap and approval. If a limit only works when an agent chooses to follow it, it is not a real limit.
+3. **The bus knows who is calling.** Each agent gets a signed token. The bus reads the agent's name from that token, so an agent cannot pretend to be another one.
+4. **Agents stay simple.** An agent needs only one tool: the bus. It does not need to know which other agents exist or how to reach them.
+5. **Agents cannot reach each other anyway.** Each agent runs in its own session, and sessions have no connection to each other. Something has to sit in the middle.
 
 ## What it costs
 
-- Every exchange takes one extra hop. In a first test that hop was small next to the model's own turn
-- The bus is the one part that must not fail, so it stays small and well tested
+- Every message takes one extra step: a call to the bus and a write to its table. This is much faster than the time the model needs to think.
+- If the bus fails, all work stops. For that reason we keep it small and test it well.
 
 ## What we did not choose
 
 | Option | Why not |
 |---|---|
-| Agents call each other directly | Nobody sees it, and no place to hold a limit |
-| One coordinator agent that hands out work | The coordinator is an agent too: its limits would be prompts again |
-| A chat tool such as Slack as the bus | The record and the limits would live in someone else's product |
+| Agents call each other directly. | Nobody can see what they say, and there is no place to check a limit. |
+| One coordinator agent hands out the work. | The coordinator is also an agent. Its limits would be instructions that it can ignore, not code that says no. |
+| A chat tool such as Slack is the bus. | The history and the limits would live in another company's product. |

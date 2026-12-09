@@ -1,8 +1,8 @@
 # The bus
 
-**To try it:** run `npm install`, then `npm test`.
+**To try it:** run `npm install` and then `npm test`.
 
-**To use it:** make a `BusRecords` with a store, then call `create`, `change` and the reads in the table below.
+**To use it:** create a `BusRecords` object with a store. Then call `create`, `change`, or one of the read functions in the table below.
 
 ```ts
 import { BusRecords, MemoryStore } from 'gareel/bus';
@@ -12,15 +12,15 @@ const owner = { kind: 'owner', id: 'you' } as const;
 await records.create('task', { productId: 'birds', ownerId: 'you', title: 'Bump one package', goal: 'Stay current', status: 'todo' }, owner);
 ```
 
-**Why it is built this way:** three short decision records.
+**To understand why it works this way:** read these three short decision records.
 
-1. [A bus between the agents](adr/0001-a-bus-between-the-agents.md)
-2. [One DynamoDB table, with two indexes](adr/0002-one-dynamodb-table.md)
-3. [Every write is checked, stamped and versioned](adr/0003-every-write-is-checked.md)
+1. [A bus between the agents](adr/0001-a-bus-between-the-agents.md).
+2. [One DynamoDB table, with two indexes](adr/0002-one-dynamodb-table.md).
+3. [Every write is checked](adr/0003-every-write-is-checked.md).
 
-## What the bus keeps
+## What the bus stores
 
-Seven records, all under a product. Their fields and rules are in [`src/bus/records.ts`](../src/bus/records.ts).
+The bus stores seven kinds of record. Every record belongs to a product. You can find the fields and rules of each record in [`src/bus/records.ts`](../src/bus/records.ts).
 
 ```mermaid
 ---
@@ -34,12 +34,12 @@ flowchart TD
   P --> K[Task]
   K --> A[Approval]
   K --> E[Event]
-  K -. talked about in .-> T
+  K -. is discussed in .-> T
 ```
 
-## How an approval lives
+## How an approval works
 
-One yes counts for one exact action, once. Nothing comes back from used, denied or expired.
+When the owner says yes, that yes is valid for one exact action, and only once. An approval that is used, denied or expired can never become valid again.
 
 ```mermaid
 ---
@@ -49,42 +49,42 @@ config:
 stateDiagram-v2
   [*] --> pending: an agent asks
   pending --> allowed: the owner says yes
-  pending --> denied: the owner says no, with a reason
+  pending --> denied: the owner says no and gives a reason
   pending --> expired: nobody answered in time
   allowed --> used: the bus runs the action
-  allowed --> expired: not used in time
+  allowed --> expired: nobody used it in time
   used --> [*]
   denied --> [*]
   expired --> [*]
 ```
 
-## Look up: the questions the bus asks
+## Look up: the questions the bus can ask
 
-Each one is a function of `BusRecords`. The keys themselves are in [`src/bus/keys.ts`](../src/bus/keys.ts).
+Each question is one function of `BusRecords`. The keys are built in [`src/bus/keys.ts`](../src/bus/keys.ts).
 
 | Question | Function | Answered by |
 |---|---|---|
-| One record | `get` | Main key |
-| The products of an owner | `productsOf` | Index 1, by owner |
-| The channels of a product | `channels` | Main key |
-| The threads of a channel, newest first | `threads` | Index 1, by channel |
-| The messages of a thread, oldest first | `messages` | Index 1, by thread |
-| The tasks of a product in one status | `tasksByStatus` | Index 1, by product and status |
-| The tasks of a role | `tasksOfRole` | Index 2, by product and role |
-| The owner's inbox, over all products | `pendingApprovals` | Index 1, by owner and status |
-| An unused yes for one exact action | `unusedApproval` | Index 2, by product and fingerprint |
-| The events of a task | `eventsOfTask` | Index 1, by task |
-| The events of a stretch of time, for today's cost | `eventsBetween` | Main key, between two ids |
-| What an agent did last | `lastEventOf` | Index 2, by product and agent |
+| Get one record. | `get` | Main key. |
+| Which products does this owner have? | `productsOf` | Index 1, by owner. |
+| Which channels does this product have? | `channels` | Main key. |
+| Which threads are in this channel? Newest first. | `threads` | Index 1, by channel. |
+| Which messages are in this thread? Oldest first. | `messages` | Index 1, by thread. |
+| Which tasks of this product have this status? | `tasksByStatus` | Index 1, by product and status. |
+| Which tasks belong to this role? | `tasksOfRole` | Index 2, by product and role. |
+| Which approvals are waiting for the owner, in all products? | `pendingApprovals` | Index 1, by owner and status. |
+| Is there an unused yes for this exact action? | `unusedApproval` | Index 2, by product and fingerprint. |
+| Which events belong to this task? | `eventsOfTask` | Index 1, by task. |
+| Which events happened between two moments? | `eventsBetween` | Main key, between two ids. |
+| What was the last thing this agent did? | `lastEventOf` | Index 2, by product and agent. |
 
-## Look up: keys kept free for stage 2
+## Look up: keys we reserve for records we plan to add
 
-Not built yet, and in no code. A change to the keys must leave room for these.
+No code uses these records. If you change the keys, leave room for them.
 
 | Question | Record | Key |
 |---|---|---|
-| The decisions of a product, newest first | Decision | `pk`, `sk` starts with `DECISION#`, backwards |
-| The feedback on an agent | Feedback | gsi2 `PRODUCT#<product>#AGENT#<agent>`, `sk` starts with `FEEDBACK#` |
-| The experiments of a product by status | Experiment | gsi1 `PRODUCT#<product>#EXPERIMENTS#<status>` |
-| The follow ups that are due | Follow up | gsi1 `FOLLOWUPS#<day>`, sorted by time |
-| The schedules of an owner | Schedule | gsi1 `OWNER#<owner>#SCHEDULES` |
+| Which decisions were made for this product? Newest first. | Decision | `pk`, where `sk` starts with `DECISION#`, in reverse order. |
+| What feedback did this agent get? | Feedback | gsi2 `PRODUCT#<product>#AGENT#<agent>`, where `sk` starts with `FEEDBACK#`. |
+| Which experiments of this product have this status? | Experiment | gsi1 `PRODUCT#<product>#EXPERIMENTS#<status>`. |
+| Which follow ups are due? | Follow up | gsi1 `FOLLOWUPS#<day>`, sorted by time. |
+| Which schedules does this owner have? | Schedule | gsi1 `OWNER#<owner>#SCHEDULES`. |
