@@ -24,9 +24,9 @@ Gareel shows what one person built. It is not a product for sale. It has been de
 
 ## What is in this repo
 
-This repo contains the records of the bus. It also contains `MemoryStore`, which stores the records in memory, so you can run the tests without an AWS account.
+This repo contains the bus: its records, and the tools that agents call over MCP, the Model Context Protocol. It also contains `MemoryStore`, which stores the records in memory, so you can run the tests without an AWS account.
 
-- [`docs/bus.md`](docs/bus.md) explains what the bus stores and which questions it can answer.
+- [`docs/bus.md`](docs/bus.md) explains what the bus stores, which tools agents can call, and how to run it.
 - [`docs/adr/`](docs/adr/) explains why it is built this way.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to send a change and how we write docs.
 
