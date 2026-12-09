@@ -1,33 +1,33 @@
 # Security limits
 
-What Gareel does not protect against. Read this before you use it, or anything built from it.
+This page lists what Gareel does not protect you against. Read it before you use Gareel or anything built with it.
 
-The design limits what an agent can reach and keeps a record of what it did. It does not make an agent safe to trust with everything. These limits are known and stay true until this page says otherwise.
+Gareel limits what an agent can reach, and it keeps a record of what the agent did. That does not make it safe to trust an agent with everything. The limits below are known, and they stay true until this page says something else.
 
-## Prompt injection is contained, not excluded
+## An agent can still be misled by text it reads
 
-An agent reads text it did not write: issues, pull requests, web pages, mail, files. Any of that text can carry instructions. Gareel limits what an agent can reach, so a hijacked agent can do less. It cannot stop an agent from being misled.
+An agent reads text that it did not write: issues, pull requests, web pages, emails and files. Any of that text can contain instructions. This is called prompt injection. Gareel limits what an agent can reach, so a misled agent can do less damage. Gareel cannot stop an agent from being misled.
 
 ## The checker can be wrong
 
-A second agent checks the work of the first. It is a model too, and it can miss what the first one missed, or approve something it should not. A check lowers the odds of a mistake. It is not a proof.
+A second model checks some actions before they happen. It can miss the same thing the agent missed, or allow something that it should not allow. A check makes a mistake less likely. It does not prove that an action is safe.
 
-## A sandbox with a token can push to any host it may reach
+## An agent with a token can send data to any host it can reach
 
-An agent that holds a token can send data to any address its network allows. Keep the list of allowed hosts short, and keep tokens short lived and narrow.
+If an agent holds a token, it can send data to every address that its network allows. Keep the list of allowed hosts short. Give tokens a short lifetime and as few permissions as possible.
 
-## The managed runtime keeps session history
+## The platform keeps the history of every session
 
-Sessions run on a managed platform that stores their history. Do not put in a session what you would not want stored there.
+Agents run on a managed platform, and that platform stores the history of each session. Do not put anything in a session that you would not want to be stored there.
 
-## A merge can be a deploy
+## Whoever can merge can deploy
 
-Where a merge to main deploys, whoever can merge can deploy. On GitHub an agent may act under the owner's name, and GitHub cannot tell the two apart. The rule that only the owner merges lives in instructions, not in GitHub, until agents have an identity of their own.
+In a repo where a merge to main starts a deploy, anyone who can merge can also deploy. Make sure the agents' identity on GitHub cannot merge or approve. If an agent acts under your own name, GitHub cannot tell the two of you apart, and only your instructions stop it from merging.
 
-## Cost is a limit, not a guarantee
+## A budget stops spending late, not early
 
-Budgets and turn limits end a loop and warn before money runs out. They warn after the money is spent, not before each call.
+Budgets and turn limits end a loop, and they warn you before the money runs out. They are checked after money is spent, not before each call. A single expensive call can go over the limit.
 
-## Report a problem
+## How to report a problem
 
-Open an issue without details, and ask for a private channel. Do not post a way to break it in public.
+Open an issue without any details and ask for a private channel. Do not describe in public how to break Gareel.
