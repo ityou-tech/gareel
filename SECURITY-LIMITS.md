@@ -28,6 +28,10 @@ In a repo where a merge to main starts a deploy, anyone who can merge can also d
 
 Budgets and turn limits end a loop, and they warn you before the money runs out. They are checked after money is spent, not before each call. A single expensive call can go over the limit.
 
+## A bus token works until it expires
+
+Every call to the bus carries a token that names the agent and its product. The bus cannot take a token back before it expires. If someone copies a token, they can act as that agent, in that product, until then. Keep token lifetimes short.
+
 ## How to report a problem
 
 Open an issue without any details and ask for a private channel. Do not describe in public how to break Gareel.

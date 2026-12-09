@@ -14,6 +14,9 @@ const ulid = z.string().regex(/^[0-9A-HJKMNP-TV-Z]{26}$/, 'a ULID');
 const time = z.iso.datetime();
 const text = z.string().min(1);
 
+/** The shapes of ids, for other parts of the bus that take ids as input. */
+export { slug as Slug, plainId as PlainId, ulid as Ulid };
+
 /** Who did something: the owner, an agent in a role, or the bus itself. */
 export const Actor = z.strictObject({
   kind: z.enum(['owner', 'agent', 'bus']),
