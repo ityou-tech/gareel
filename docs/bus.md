@@ -30,7 +30,7 @@ await records.create(
 
 The example does four things.
 
-1. It creates a `MemoryStore`. This store keeps records in the memory of your computer, so you do not need a database to try the code.
+1. It creates a `MemoryStore`. A `MemoryStore` stores records in the memory of your computer, so you do not need a database to try the code.
 2. It creates a `BusRecords` object. You use this object to store, change and read records.
 3. It describes who makes the change. Here that is the owner. The bus stores this name with the record.
 4. It calls `create` to store a new task for the product `birds`. A task must have a title, a goal and a status.
