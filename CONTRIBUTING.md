@@ -21,3 +21,13 @@ Do not send code, prompts, configuration, data or names that belong to an employ
 1. Open an issue first for anything larger than a fix
 2. Keep the change to one thing, with its tests
 3. Write plain and short: one or two sentences that say what a thing is or does
+
+## Writing a doc
+
+A doc is written so a reader can act on it at once.
+
+1. Start with what the reader can do: a command, a path or a snippet. Background comes after
+2. Number anything with more than one step
+3. Draw each idea as a sketch: a Mermaid diagram with `look: handDrawn`, and one or two sentences under it
+4. Keep a list or a table to about five rows. Group what is longer
+5. Put tables to look things up in at the bottom, under a heading that starts with "Look up"
