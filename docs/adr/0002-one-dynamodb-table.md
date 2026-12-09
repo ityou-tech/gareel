@@ -44,7 +44,7 @@ This means that every question the bus asks needs a key that can answer it. We k
 
 - **We must know the questions in advance.** If a question has no key, we must add an index or read the whole table. This is why [`bus.md`](../bus.md) lists every question, and also the keys that we reserve for records we plan to add.
 - **There are no joins.** We cannot combine two kinds of record in one query, as SQL can. Records that belong together must share a key.
-- **We build the keys ourselves, as text.** A key is made of parts joined with `#`, for example `PRODUCT#birds` and `TASK#01JE…`. DynamoDB does not check this text. An id that contains a `#` could look like a different key, and a spelling mistake in a prefix would make a record impossible to find. We prevent both problems: the schemas reject any id that contains a `#`, and a single file, `keys.ts`, builds every key.
+- **We build the keys ourselves, as text.** A key is made of parts joined with `#`, for example `PRODUCT#birds` and `TASK#01JE…`. DynamoDB does not check this text. An id that contains a `#` could look like a different key, and a spelling mistake in a prefix would hide a record from the questions that look for it. We prevent both problems: the schemas refuse any id that contains a `#`, and a single file, `keys.ts`, builds every key.
 
 ## What we did not choose
 
